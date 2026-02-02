@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Will you be my Valentine?</title>
+  <style>
+    body {
+      background: #f7c6d0;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .card {
+      background: white;
+      padding: 40px 30px;
+      border-radius: 20px;
+      text-align: center;
+      width: 360px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+    }
+    .emoji {
+      font-size: 48px;
+      margin-bottom: 10px;
+    }
+    h2 {
+      margin: 10px 0 25px;
+      font-size: 22px;
+      color: #222;
+      font-weight: 700;
+    }
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 10px;
+    }
+    button {
+      padding: 10px 22px;
+      border-radius: 20px;
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 600;
+    }
+    .yes {
+      background: #ff4d6d;
+      color: white;
+    }
+    .no {
+      background: #eee;
+      color: #222;
+      position: relative;
+    }
+    .hint {
+      font-size: 12px;
+      margin-top: 18px;
+      color: gray;
+      min-height: 18px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="emoji">💘</div>
+    <h2 id="question">Binu, will u be my date forever?</h2>
+
+    <div class="buttons">
+      <button class="yes" onclick="yesClick()">Yes</button>
+      <button class="no" id="noBtn" onmouseover="moveNo()">No</button>
+    </div>
+
+    <div class="hint">“No” seems a bit shy 😏</div>
+  </div>
+
+  <script>
+    function yesClick() {
+      document.body.innerHTML = `
+        <div style="font-family:Arial; text-align:center; width:100%;">
+          <h1 style="margin-top:15vh;">🥰 Yay! You said YES 💕</h1>
+          <p style="font-size:18px;">Now you owe me a date 😌</p>
+        </div>
+      `;
+    }
+
+    function moveNo() {
+      const btn = document.getElementById("noBtn");
+      const maxX = 240;
+      const maxY = 140;
+      const x = Math.floor(Math.random() * maxX) - (maxX/2);
+      const y = Math.floor(Math.random() * maxY) - (maxY/2);
+      btn.style.transform = `translate(${x}px, ${y}px)`;
+    }
+  </script>
+</body>
+</html>
